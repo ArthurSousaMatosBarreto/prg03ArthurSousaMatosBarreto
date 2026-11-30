@@ -14,10 +14,6 @@ public class UsuarioDao extends GenericDao<Usuario> implements UsuarioIDao {
         super(Usuario.class);
     }
     // continua lançando a exceção própria em vez de devolver null
-    @Override
-    public Usuario findById(Long id) {
-        return exigirEncontrado(super.findById(id), id);
-    }
 
     @Override
     public Usuario findByLogin(String login) {
@@ -78,10 +74,4 @@ public class UsuarioDao extends GenericDao<Usuario> implements UsuarioIDao {
     }
 
     // regra que dispara a exceção, isolada para testar sem banco
-    static Usuario exigirEncontrado(Usuario usuario, Long id) {
-        if (usuario == null) {
-            throw new UsuarioNaoEncontradoException(id);
-        }
-        return usuario;
-    }
 }
