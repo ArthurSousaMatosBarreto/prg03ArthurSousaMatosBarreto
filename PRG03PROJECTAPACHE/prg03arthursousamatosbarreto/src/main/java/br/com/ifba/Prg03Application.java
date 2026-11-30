@@ -1,6 +1,5 @@
 package br.com.ifba;
 
-import br.com.ifba.infrastructure.util.JPAUtil;
 import br.com.ifba.infrastructure.util.MigracaoBanco;
 import br.com.ifba.login.view.TelaLogin;
 import java.io.IOException;
@@ -23,8 +22,7 @@ public class Prg03Application {
             return; // sem banco atualizado, não abre o sistema
         }
 
-        Runtime.getRuntime().addShutdownHook(new Thread(JPAUtil::fechar));
-
+        
         // 2º: o Spring cria DAO, Service e Controller e entrega a tela pronta
         ConfigurableApplicationContext context = new SpringApplicationBuilder(Prg03Application.class)
                 .headless(false)   // obrigatório em desktop: avisa que há interface gráfica

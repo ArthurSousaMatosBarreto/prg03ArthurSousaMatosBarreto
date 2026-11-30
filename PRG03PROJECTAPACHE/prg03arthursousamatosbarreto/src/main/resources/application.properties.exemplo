@@ -1,5 +1,7 @@
 spring.application.name=prg03
 spring.datasource.url=jdbc:mysql://localhost:3306/sistema_academico?useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
-spring.datasource.username=root
-spring.datasource.password=asmb0910
+spring.datasource.username=
+spring.datasource.password=
 spring.jpa.hibernate.ddl-auto=validate
+spring.flyway.enabled=false
+spring.jpa.show-sql=false

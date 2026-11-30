@@ -4,6 +4,7 @@ import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.exception.UsuarioNaoEncontradoException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class FakeUsuarioDao implements UsuarioIDao {
@@ -35,8 +36,8 @@ public class FakeUsuarioDao implements UsuarioIDao {
     }
 
     @Override
-    public Usuario findById(Long id) {
-        return lista.stream().filter(u -> u.getId().equals(id)).findFirst().orElse(null);
+    public Optional<Usuario> findById(Long id) {
+        return lista.stream().filter(u -> u.getId().equals(id)).findFirst();
     }
 
     @Override
