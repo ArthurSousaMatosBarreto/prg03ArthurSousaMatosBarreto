@@ -65,7 +65,13 @@ public class UsuarioService implements UsuarioIService {
         Usuario usuario;
         try {
             usuario = dao.findByLogin(login);
+            // Spring Data devolve null quando não acha; o Fake lança a exceção.
+            // Os dois caminhos caem no mesmo catch.
+            if (usuario == null) {
+                throw new UsuarioNaoEncontradoException(login);
+            }
         } catch (UsuarioNaoEncontradoException e) {
+            // mesma mensagem da senha errada: não revela se o login existe
             throw new NegocioException("Login ou senha incorretos.");
         }
         if (!usuario.autenticar(login, senha)) {
@@ -87,10 +93,8 @@ public class UsuarioService implements UsuarioIService {
         }
     }
     private Usuario buscarOuFalhar(Long id) {
-    Usuario usuario = dao.findById(id);
-    if (usuario == null) {
-        throw new UsuarioNaoEncontradoException(id);
+        return dao.findById(id)
+                .orElseThrow(() -> new UsuarioNaoEncontradoException(id));
     }
-    return usuario;
-}
+
 }
