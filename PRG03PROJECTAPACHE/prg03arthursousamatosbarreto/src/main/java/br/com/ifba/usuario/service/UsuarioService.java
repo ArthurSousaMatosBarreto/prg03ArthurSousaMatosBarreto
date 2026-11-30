@@ -6,7 +6,10 @@ import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.exception.UsuarioNaoEncontradoException;
 import br.com.ifba.usuario.validar.ValidadorCadastro;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
+
+@Service
 public class UsuarioService implements UsuarioIService {
 
     private final UsuarioIDao dao;
