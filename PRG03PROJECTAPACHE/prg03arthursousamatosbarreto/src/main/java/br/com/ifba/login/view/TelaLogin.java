@@ -8,12 +8,14 @@ import br.com.ifba.usuario.controller.UsuarioIController;
 import br.com.ifba.infrastructure.exception.NegocioException;
 import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.usuario.view.TelaCadastroUsuario;
+import org.springframework.stereotype.Component;
 
 
 /**
  *
  * @author PC
  */
+    @Component
     public class TelaLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaLogin.class.getName());
