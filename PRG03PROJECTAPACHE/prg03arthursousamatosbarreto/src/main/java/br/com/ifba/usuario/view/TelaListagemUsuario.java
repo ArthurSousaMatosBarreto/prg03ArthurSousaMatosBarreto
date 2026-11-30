@@ -49,7 +49,7 @@ public class TelaListagemUsuario extends JFrame {
 
     // usuarios que estao na tabela agora, na mesma ordem das linhas
     private List<Usuario> usuariosExibidos = new ArrayList<>();
-    private DefaultTableModel modelo;
+    private DefaultTableModel modeloTabela;
 
     private final CampoComDica txtBusca = new CampoComDica("Procurar por nome...", 14);
     private final JButton btnNovo = new JButton(new IconeMais());
@@ -75,14 +75,14 @@ public class TelaListagemUsuario extends JFrame {
 
     // barra de cima: busca (esquerda), "+" (centro) e Homescreen (direita)
     private JPanel criarBarraSuperior() {
-        JPanel barra = new JPanel(new BorderLayout());
-        barra.setBackground(AZUL_ESCURO);
-        barra.setBorder(BorderFactory.createEmptyBorder(12, 15, 12, 15));
+        JPanel barraSuperior = new JPanel(new BorderLayout());
+        barraSuperior.setBackground(AZUL_ESCURO);
+        barraSuperior.setBorder(BorderFactory.createEmptyBorder(12, 15, 12, 15));
 
         // campo de busca com a lupa
-        JPanel campoBusca = new JPanel(new BorderLayout(6, 0));
-        campoBusca.setBackground(Color.WHITE);
-        campoBusca.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
+        JPanel painelBusca = new JPanel(new BorderLayout(6, 0));
+        painelBusca.setBackground(Color.WHITE);
+        painelBusca.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
         JLabel lblLupa = new JLabel(new IconeLupa());
         lblLupa.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         lblLupa.addMouseListener(new MouseAdapter() {
@@ -91,36 +91,36 @@ public class TelaListagemUsuario extends JFrame {
                 carregar();
             }
         });
-        campoBusca.add(lblLupa, BorderLayout.WEST);
+        painelBusca.add(lblLupa, BorderLayout.WEST);
         txtBusca.setBorder(null);
-        campoBusca.add(txtBusca, BorderLayout.CENTER);
-        barra.add(campoBusca, BorderLayout.WEST);
+        painelBusca.add(txtBusca, BorderLayout.CENTER);
+        barraSuperior.add(painelBusca, BorderLayout.WEST);
 
         // botao "+" abre a tela de cadastro
         btnNovo.setToolTipText("Cadastrar novo usuário");
         btnNovo.setPreferredSize(new Dimension(120, 30));
         btnNovo.addActionListener(e -> abrirCadastro());
-        JPanel centro = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
-        centro.setOpaque(false);
-        centro.add(btnNovo);
-        barra.add(centro, BorderLayout.CENTER);
+        JPanel painelCentro = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        painelCentro.setOpaque(false);
+        painelCentro.add(btnNovo);
+        barraSuperior.add(painelCentro, BorderLayout.CENTER);
 
         // volta para a tela inicial do sistema (o login)
         btnHomescreen.addActionListener(e -> {
             new TelaLogin(controller).setVisible(true);
             dispose();
         });
-        barra.add(btnHomescreen, BorderLayout.EAST);
+        barraSuperior.add(btnHomescreen, BorderLayout.EAST);
 
         // busca por nome (Enter no campo ou clique na lupa); campo vazio mostra todos
         txtBusca.addActionListener(e -> carregar());
 
-        return barra;
+        return barraSuperior;
     }
 
     // tabela: NOME | LOGIN | TIPO | REMOVER | EDITAR (sem senha, ver RETROSPECTIVA.md)
     private JTable criarTabela() {
-        modelo = new DefaultTableModel(
+        modeloTabela = new DefaultTableModel(
                 new Object[]{"NOME", "LOGIN", "TIPO", "REMOVER", "EDITAR"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -134,7 +134,7 @@ public class TelaListagemUsuario extends JFrame {
             }
         };
 
-        JTable tabela = new JTable(modelo);
+        JTable tabela = new JTable(modeloTabela);
         tabela.setRowHeight(34);
         tabela.setShowVerticalLines(false);
         tabela.getTableHeader().setReorderingAllowed(false);
@@ -143,9 +143,9 @@ public class TelaListagemUsuario extends JFrame {
         tabela.getTableHeader().setFont(tabela.getTableHeader().getFont().deriveFont(Font.BOLD));
 
         // texto centralizado, como no slide
-        DefaultTableCellRenderer centralizado = new DefaultTableCellRenderer();
-        centralizado.setHorizontalAlignment(SwingConstants.CENTER);
-        tabela.setDefaultRenderer(String.class, centralizado);
+        DefaultTableCellRenderer renderizadorCentralizado = new DefaultTableCellRenderer();
+        renderizadorCentralizado.setHorizontalAlignment(SwingConstants.CENTER);
+        tabela.setDefaultRenderer(String.class, renderizadorCentralizado);
 
         // clique no icone da lixeira abre a confirmacao; no lapis abre a edicao
         tabela.addMouseListener(new MouseAdapter() {
@@ -194,10 +194,10 @@ public class TelaListagemUsuario extends JFrame {
     // senha nunca vai para a tabela (ver RETROSPECTIVA.md)
     private void preencherTabela(List<Usuario> lista) {
         usuariosExibidos = lista;
-        modelo.setRowCount(0);
+        modeloTabela.setRowCount(0);
         for (Usuario u : lista) {
             String tipo = u.getTipoUsuario() == null ? "-" : u.getTipoUsuario().name();
-            modelo.addRow(new Object[]{u.getNome(), u.getLogin(), tipo, new IconeLixeira(), new IconeEditar()});
+            modeloTabela.addRow(new Object[]{u.getNome(), u.getLogin(), tipo, new IconeLixeira(), new IconeEditar()});
         }
     }
 
@@ -212,11 +212,11 @@ public class TelaListagemUsuario extends JFrame {
     }
 
     private void abrirCadastro() {
-        TelaCadastroUsuario tela = new TelaCadastroUsuario(controller);
+        TelaCadastroUsuario telaCadastro = new TelaCadastroUsuario(controller);
         // fechar o cadastro pelo X nao pode encerrar o sistema inteiro quando ele foi aberto daqui
-        tela.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        recarregarAoFechar(tela);
-        tela.setVisible(true);
+        telaCadastro.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        recarregarAoFechar(telaCadastro);
+        telaCadastro.setVisible(true);
     }
 
     private void abrirEdicao(Usuario usuario) {
@@ -227,10 +227,10 @@ public class TelaListagemUsuario extends JFrame {
 
     // JOptionPane pergunta se o usuario deseja excluir; so remove se confirmar
     private void confirmarExclusao(Usuario usuario) {
-        int opcao = JOptionPane.showConfirmDialog(this,
+        int confirmacao = JOptionPane.showConfirmDialog(this,
                 "Deseja realmente excluir este usuário?",
                 "Confirmar exclusão", JOptionPane.YES_NO_OPTION);
-        if (opcao != JOptionPane.YES_OPTION) {
+        if (confirmacao != JOptionPane.YES_OPTION) {
             return;
         }
         try {

@@ -6,6 +6,7 @@ import br.com.ifba.usuario.entity.Usuario;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import br.com.ifba.usuario.exception.UsuarioNaoEncontradoException;
 
 public class UsuarioServiceTest {
 
@@ -93,5 +94,22 @@ public class UsuarioServiceTest {
         usuario.setAtivo(false);
         service.save(usuario);
         assertThrows(NegocioException.class, () -> service.autenticar("arthur_sousa", "Senha1234"));
+    }
+    
+    @Test
+    public void findById_comIdInexistente_lancaUsuarioNaoEncontrado() {
+        assertThrows(UsuarioNaoEncontradoException.class, () -> service.findById(999L));
+    }
+
+    @Test
+    public void update_comUsuarioInexistente_lancaUsuarioNaoEncontrado() {
+        Usuario fantasma = usuarioValido("fantasma");
+        fantasma.setId(999L);
+        assertThrows(UsuarioNaoEncontradoException.class, () -> service.update(fantasma));
+    }
+    @Test
+    public void findById_comIdExistente_devolveOUsuario() {
+        Usuario salvo = service.save(usuarioValido("arthur_sousa"));
+        assertEquals(salvo.getId(), service.findById(salvo.getId()).getId());
     }
 }

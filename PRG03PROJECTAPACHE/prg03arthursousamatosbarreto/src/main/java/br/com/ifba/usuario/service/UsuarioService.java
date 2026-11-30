@@ -32,7 +32,7 @@ public class UsuarioService implements UsuarioIService {
 
     @Override
     public Usuario update(Usuario usuario) {
-        dao.findById(usuario.getId()); // lança UsuarioNaoEncontradoException se não existir
+        buscarOuFalhar(usuario.getId()); // lança UsuarioNaoEncontradoException se não existir
         validarLogin(usuario, usuario.getId());
         return dao.update(usuario);
     }
@@ -44,7 +44,7 @@ public class UsuarioService implements UsuarioIService {
 
     @Override
     public Usuario findById(Long id) {
-        return dao.findById(id);
+        return buscarOuFalhar(id);
     }
 
     @Override
@@ -83,4 +83,11 @@ public class UsuarioService implements UsuarioIService {
             throw new NegocioException("Já existe um usuário com o login: " + usuario.getLogin());
         }
     }
+    private Usuario buscarOuFalhar(Long id) {
+    Usuario usuario = dao.findById(id);
+    if (usuario == null) {
+        throw new UsuarioNaoEncontradoException(id);
+    }
+    return usuario;
+}
 }

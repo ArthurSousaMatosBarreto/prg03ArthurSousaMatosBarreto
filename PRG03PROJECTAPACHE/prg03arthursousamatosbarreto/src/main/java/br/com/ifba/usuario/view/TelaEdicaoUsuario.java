@@ -50,17 +50,17 @@ public class TelaEdicaoUsuario extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        JPanel campos = new JPanel(new GridLayout(0, 2, 8, 8));
-        campos.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        campos.add(new JLabel("Nome Completo:")); campos.add(txtNome);
-        campos.add(new JLabel("Genero:"));        campos.add(cmbGenero);
-        campos.add(new JLabel("Login:"));         campos.add(txtLogin);
-        add(campos, BorderLayout.CENTER);
+        JPanel painelCampos = new JPanel(new GridLayout(0, 2, 8, 8));
+        painelCampos.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        painelCampos.add(new JLabel("Nome Completo:")); painelCampos.add(txtNome);
+        painelCampos.add(new JLabel("Genero:"));        painelCampos.add(cmbGenero);
+        painelCampos.add(new JLabel("Login:"));         painelCampos.add(txtLogin);
+        add(painelCampos, BorderLayout.CENTER);
 
-        JPanel botoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        botoes.add(btnSalvar);
-        botoes.add(btnCancelar);
-        add(botoes, BorderLayout.SOUTH);
+        JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        painelBotoes.add(btnSalvar);
+        painelBotoes.add(btnCancelar);
+        add(painelBotoes, BorderLayout.SOUTH);
 
         // mostra os valores atuais do usuario escolhido
         txtNome.setText(usuario.getNome());

@@ -36,8 +36,7 @@ public class FakeUsuarioDao implements UsuarioIDao {
 
     @Override
     public Usuario findById(Long id) {
-        return lista.stream().filter(u -> u.getId().equals(id)).findFirst()
-                .orElseThrow(() -> new UsuarioNaoEncontradoException(id));
+        return lista.stream().filter(u -> u.getId().equals(id)).findFirst().orElse(null);
     }
 
     @Override
