@@ -248,7 +248,7 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        // pega todas as informacoes do cadastro
+
         String nome = txtnome.getText();
         String cpf = txtcpf.getText();
         String genero = (String) combgen.getSelectedItem();
