@@ -5,3 +5,10 @@ spring.datasource.password=
 spring.jpa.hibernate.ddl-auto=validate
 spring.flyway.enabled=false
 spring.jpa.show-sql=false
+
+# Log: só as mensagens do sistema, sem o ruído do Hibernate e do Spring
+logging.level.root=WARN
+logging.level.br.com.ifba=DEBUG
+logging.pattern.console=%d{HH:mm:ss} %-5level %logger{0} : %msg%n
+logging.file.name=logs/app.log
+logging.pattern.file=%d{HH:mm:ss} %-5level %logger{0} : %msg%n

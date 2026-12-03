@@ -1,168 +1,107 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.com.ifba.usuario.entity;
 
+import br.com.ifba.infrastructure.entity.PersistenceEntity;
 import br.com.ifba.usuario.interfaces.Autenticavel;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import br.com.ifba.infrastructure.entity.PersistenceEntity;
- 
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
 /**
  *
  * @author PC
  */
 @Entity
 @Table(name = "usuarios")
-public class Usuario extends PersistenceEntity implements Autenticavel{
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString(exclude = "senha") // a senha nunca vai para o log
+// Identidade pelo login (chave de negócio), como já era antes do Lombok
+@EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
+public class Usuario extends PersistenceEntity implements Autenticavel {
 
+    @Getter @Setter
     @Column(name = "txtnome", nullable = false)
     private String nome;
 
+    @Getter @Setter
     @Column(name = "txtcpf", nullable = false, length = 14)
     private String cpf;
 
+    @Getter @Setter
     @Column(name = "combgen")
     private String genero;
 
+    @Getter @Setter
     @Column(name = "data_nascimento")
     private String dataNascimento;
 
+    @Getter @Setter
     @Column(name = "txt_telefone")
     private String telefone;
 
+    @Getter @Setter
     @Column(name = "txtemail")
     private String email;
 
+    @EqualsAndHashCode.Include
+    @Getter @Setter
     @Column(name = "txtlogin", nullable = false, unique = true)
     private String login;
 
+    @Getter @Setter
     @Column(name = "txtsenha", nullable = false)
     private String senha;
-    
+
+    @Getter @Setter
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
 
-    public boolean isAtivo() { return ativo; }
-    public void setAtivo(boolean ativo) { this.ativo = ativo; }
-
+    @Getter @Setter
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_usuario")
-    private TipoUsuario tipoUsuario;
+    private TipoUsuario tipoUsuario = TipoUsuario.ALUNO; // valor padrao
 
+    @Getter @Setter
     @Transient
     private Endereco endereco; //posteriormente vai virar relacionamento mapeado
-    
-    @Override
- 
-    public boolean autenticar(String login, String senha) { //compara os parametros recebidos com os internos
-        return this.login.equals(login) && this.senha.equals(senha); //sem acessar de fora, ja que login e senha continua private
-    }
-    public Usuario() { //construtor vazio
-        this.tipoUsuario = TipoUsuario.ALUNO; //valor padrao p tipoUsuario
-    }
 
-    public Usuario(String nome, String cpf, String login, String senha) { //construtor com atributos
-        this.nome = nome;
-        this.cpf = cpf;
-        this.login = login;
-        this.senha = senha;
-        this.tipoUsuario = TipoUsuario.ALUNO;
-    }
-    public String getNome() { //getters e setters
-        return nome;
-    }
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-    public String getCpf() {
-        return cpf;
-    }
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-    public String getGenero() {
-        return genero;
-    }
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-    public String getDataNascimento() {
-        return dataNascimento;
-    }
-    public void setDataNascimento(String dataNascimento) {
-        this.dataNascimento = dataNascimento;
-    }
-    public String getTelefone() {
-        return telefone;
-    }
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
-    }
-    public String getEmail() {
-        return email;
-    }
-    public void setEmail(String email) {
-        this.email = email;
-    }
-    public String getLogin() {
-        return login;
-    }
-    public void setLogin(String login) {
-        this.login = login;
-    }
-    public String getSenha() {
-        return senha;
-    }
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-    public Endereco getEndereco() {
-        return endereco;
-    }
-
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
-    }
-    
     @Transient
-    private List<Curso> cursos = new ArrayList<>();
+    private final List<Curso> cursos = new ArrayList<>();
 
-         // nao expoe a lista diretamente devolvendo copia
+    public Usuario(String nome, String cpf, String login, String senha) {
+        this.nome = nome;
+        this.cpf = cpf;
+        this.login = login;
+        this.senha = senha;
+    }
+
+    @Override
+    public boolean autenticar(String login, String senha) { //compara os parametros recebidos com os internos
+        return this.login.equals(login) && this.senha.equals(senha);
+    }
+
+    // nao expoe a lista diretamente: devolve uma copia
     public List<Curso> getCursos() {
         return new ArrayList<>(cursos);
     }
 
-         // metodo que adiciona um curso sem deixar lista exposta, pois se retornar normal a pessoa pode alterar a lista original
+    // adiciona um curso sem deixar a lista original exposta
     public void adicionarCurso(Curso curso) {
         this.cursos.add(curso);
     }
-    public TipoUsuario getTipoUsuario() {
-        return tipoUsuario;
-    }
-    public void setTipoUsuario(TipoUsuario tipoUsuario) {
-        this.tipoUsuario = tipoUsuario;
-    }
-    public String descreverPapel() {
-    return "Usuario do sistema academico";
-}
-    @Override
-public boolean equals(Object obj) {
-    if (this == obj) {
-        return true;
-    }
-    if (obj == null || getClass() != obj.getClass()) {
-        return false;
-    }
-    Usuario outro = (Usuario) obj;
-    return Objects.equals(this.login, outro.login);
-}
 
-@Override
-public int hashCode() {
-    return Objects.hash(login);
-}
+    public String descreverPapel() {
+        return "Usuario do sistema academico";
+    }
 }

@@ -7,7 +7,9 @@ import javax.swing.JOptionPane;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @SpringBootApplication
 public class Prg03Application {
 
@@ -16,6 +18,7 @@ public class Prg03Application {
         try {
             MigracaoBanco.executar();
         } catch (IOException | RuntimeException e) {
+            log.error("Falha ao executar as migrações do banco", e);
             JOptionPane.showMessageDialog(null,
                     "Não foi possível atualizar o banco de dados:\n" + e.getMessage(),
                     "Erro", JOptionPane.ERROR_MESSAGE);
