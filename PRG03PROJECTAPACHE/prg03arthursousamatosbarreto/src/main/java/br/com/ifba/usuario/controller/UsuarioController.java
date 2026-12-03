@@ -4,16 +4,14 @@ import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.service.UsuarioIService;
 import java.util.List;
 import org.springframework.stereotype.Controller;
+import lombok.RequiredArgsConstructor;
 
 
 @Controller
+@RequiredArgsConstructor
 public class UsuarioController implements UsuarioIController {
 
     private final UsuarioIService service;
-
-    public UsuarioController(UsuarioIService service) {
-        this.service = service; // recebe, não cria
-    }
 
     @Override
     public Usuario save(Usuario usuario) {
