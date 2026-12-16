@@ -110,7 +110,18 @@ public class TelaListagemUsuario extends JFrame {
             new TelaLogin(controller).setVisible(true);
             dispose();
         });
-        barraSuperior.add(btnHomescreen, BorderLayout.EAST);
+
+        // abre a tela de cursos (o bean vem do Spring)
+        JButton btnCursos = new JButton("Cursos");
+        btnCursos.addActionListener(e ->
+                br.com.ifba.infrastructure.util.SpringContext
+                        .getBean(br.com.ifba.curso.view.TelaCurso.class).setVisible(true));
+
+        JPanel painelDireita = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        painelDireita.setOpaque(false);
+        painelDireita.add(btnCursos);
+        painelDireita.add(btnHomescreen);
+        barraSuperior.add(painelDireita, BorderLayout.EAST);
 
         // busca por nome (Enter no campo ou clique na lupa); campo vazio mostra todos
         txtBusca.addActionListener(e -> carregar());
