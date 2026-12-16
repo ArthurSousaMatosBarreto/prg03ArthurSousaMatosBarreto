@@ -169,6 +169,8 @@ import org.springframework.stereotype.Component;
         try {
             controller.autenticar(loginDigitado, senhaDigitada);
             JOptionPane.showMessageDialog(this, "Acesso liberado!", "Login", JOptionPane.INFORMATION_MESSAGE);
+            new br.com.ifba.usuario.view.TelaListagemUsuario(controller).setVisible(true);
+            dispose(); // fecha o login
         } catch (NegocioException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Login", JOptionPane.ERROR_MESSAGE);
         } catch (PersistenciaException e) {
