@@ -1,0 +1,57 @@
+classDiagram
+    class PersistenceEntity {
+        <<abstract>>
+        -Long id
+    }
+    class Usuario {
+        -String nome
+        -String cpf
+        -String login
+        -String senha
+        -boolean ativo
+        -TipoUsuario tipoUsuario
+        +autenticar(login, senha) boolean
+        +descreverPapel() String
+    }
+    class Aluno { -String matricula }
+    class Professor { -String disciplina }
+    class Endereco {
+        -String rua
+        -String cidade
+        -String cep
+    }
+    class Departamento { -String nome }
+    class Curso {
+        -String nome
+        -int cargaHoraria
+    }
+    class Disciplina { -String nome }
+    class Matricula {
+        -LocalDate dataMatricula
+        -BigDecimal nota
+    }
+    class Autenticavel {
+        <<interface>>
+        +autenticar(login, senha) boolean
+    }
+    class TipoUsuario {
+        <<enumeration>>
+        ALUNO
+        PROFESSOR
+        ADMINISTRADOR
+    }
+
+    Usuario "1" --> "0..1" Endereco : 1 possui
+    Usuario "1" --> "0..*" Curso : 2 professor ministra
+    Usuario "1" --> "0..*" Matricula : 3 aluno se matricula
+    Curso "1" --> "0..*" Matricula : 4 recebe
+    Departamento "1" --> "0..*" Curso : 5 oferece
+    Departamento "1" --> "0..*" Usuario : 6 reune
+    Curso "1" --> "0..*" Disciplina : 7 contem
+    Usuario "1" --> "0..*" Disciplina : 8 professor leciona
+    Aluno --|> Usuario
+    Professor --|> Usuario
+    Usuario --|> PersistenceEntity
+    Curso --|> PersistenceEntity
+    Usuario ..|> Autenticavel
+    Usuario --> TipoUsuario
