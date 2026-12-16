@@ -1,12 +1,25 @@
 package br.com.ifba.usuario.entity;
 
+import br.com.ifba.infrastructure.entity.PersistenceEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
 /**
+ * Endereco de um usuario (relacao 1:1 com Usuario).
  * @author Arthur
  */
-public class Endereco {
+@Entity
+@Table(name = "enderecos")
+public class Endereco extends PersistenceEntity {
 
+    @Column(name = "rua", length = 150)
     private String rua;
+
+    @Column(name = "cidade", length = 100)
     private String cidade;
+
+    @Column(name = "cep", length = 10)
     private String cep;
 
     public Endereco() {

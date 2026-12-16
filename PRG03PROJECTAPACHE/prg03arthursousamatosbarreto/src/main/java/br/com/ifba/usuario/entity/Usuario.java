@@ -2,10 +2,15 @@ package br.com.ifba.usuario.entity;
 
 import br.com.ifba.infrastructure.entity.PersistenceEntity;
 import br.com.ifba.usuario.interfaces.Autenticavel;
+import br.com.ifba.departamento.entity.Departamento;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import java.util.ArrayList;
@@ -25,7 +30,7 @@ import lombok.ToString;
 @Table(name = "usuarios")
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(exclude = "senha") // a senha nunca vai para o log
+@ToString(exclude = {"senha", "endereco", "departamento"}) // a senha nunca vai para o log
 // Identidade pelo login (chave de negócio), como já era antes do Lombok
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
 public class Usuario extends PersistenceEntity implements Autenticavel {
@@ -72,9 +77,17 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
     @Column(name = "tipo_usuario")
     private TipoUsuario tipoUsuario = TipoUsuario.ALUNO; // valor padrao
 
+    // relacao 1: um usuario tem um endereco (a chave estrangeira fica em usuarios)
     @Getter @Setter
-    @Transient
-    private Endereco endereco; //posteriormente vai virar relacionamento mapeado
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "endereco_id")
+    private Endereco endereco;
+
+    // relacao 6: um departamento reune varios usuarios
+    @Getter @Setter
+    @ManyToOne
+    @JoinColumn(name = "departamento_id")
+    private Departamento departamento;
 
     @Transient
     private final List<Curso> cursos = new ArrayList<>();
