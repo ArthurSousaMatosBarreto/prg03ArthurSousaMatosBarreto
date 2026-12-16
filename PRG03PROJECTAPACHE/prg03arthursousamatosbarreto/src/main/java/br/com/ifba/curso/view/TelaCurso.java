@@ -106,8 +106,18 @@ public class TelaCurso extends JFrame {
         super.setVisible(visivel);
     }
 
+    // duas linhas: campos em cima e botoes embaixo (assim nada e cortado em janela estreita)
     private JPanel criarFormulario() {
-        JPanel painel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
+        JPanel campos = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
+        campos.add(new JLabel("Nome:"));
+        campos.add(txtNome);
+        campos.add(new JLabel("Carga horária:"));
+        campos.add(txtCarga);
+        campos.add(new JLabel("Professor:"));
+        campos.add(cmbProfessor);
+        campos.add(new JLabel("Departamento:"));
+        campos.add(cmbDepartamento);
+
         JButton btnSalvar = new JButton("Salvar");
         JButton btnExcluir = new JButton("Excluir");
         JButton btnNovo = new JButton("Novo");
@@ -115,17 +125,14 @@ public class TelaCurso extends JFrame {
         btnExcluir.addActionListener(e -> excluir());
         btnNovo.addActionListener(e -> limpar());
 
-        painel.add(new JLabel("Nome:"));
-        painel.add(txtNome);
-        painel.add(new JLabel("Carga horária:"));
-        painel.add(txtCarga);
-        painel.add(new JLabel("Professor:"));
-        painel.add(cmbProfessor);
-        painel.add(new JLabel("Departamento:"));
-        painel.add(cmbDepartamento);
-        painel.add(btnSalvar);
-        painel.add(btnExcluir);
-        painel.add(btnNovo);
+        JPanel botoes = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
+        botoes.add(btnSalvar);
+        botoes.add(btnExcluir);
+        botoes.add(btnNovo);
+
+        JPanel painel = new JPanel(new BorderLayout());
+        painel.add(campos, BorderLayout.NORTH);
+        painel.add(botoes, BorderLayout.SOUTH);
         return painel;
     }
 
